@@ -71,6 +71,22 @@ class CliTests(unittest.TestCase):
         self.report.write_text(json.dumps(report), encoding="utf-8")
         self.assertEqual(self.command("preview-note", "--report", self.report).returncode, 1)
 
+    def test_inconsistent_model_profile_is_rejected(self):
+        self.assertEqual(self.run_fixture().returncode, 0)
+        report = json.loads(self.report.read_bytes())
+        report["attempts"][0]["model"] = report["attempts"][-1]["model"]
+        self.report.write_text(json.dumps(report), encoding="utf-8")
+        self.assertEqual(self.command("preview-note", "--report", self.report).returncode, 1)
+
+    def test_fallback_report_can_be_exported(self):
+        result = self.command(
+            "run", "--config", "examples/policy.json", "--task", "examples/release-note.json",
+            "--simulate-unavailable", "local-review", "--out", self.report,
+        )
+        self.assertEqual(result.returncode, 0)
+        digest = hashlib.sha256(self.report.read_bytes()).hexdigest()
+        self.assertEqual(self.export(digest).returncode, 0)
+
     def test_directory_cannot_be_used_as_json_input(self):
         self.assertEqual(self.run_fixture(self.temp).returncode, 1)
         self.assertFalse(self.report.exists())

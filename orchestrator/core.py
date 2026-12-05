@@ -284,13 +284,17 @@ def verified_note_fields(report):
     completed = []
     unavailable = None
     total = 0
+    model_profiles = {}
     for attempt in attempts:
         fields(attempt, "role", "provider", "model", "credits", "outcome")
         if len(completed) == len(STAGES) or attempt["role"] != STAGES[len(completed)]:
             raise ValueError("Invalid stage order")
-        total += integer(attempt["credits"], budget)
+        credits = integer(attempt["credits"], budget)
+        total += credits
         provider = identifier(attempt["provider"])
         model = identifier(attempt["model"])
+        if model_profiles.setdefault(model, (provider, credits)) != (provider, credits):
+            raise ValueError("Inconsistent model profile")
         if attempt["outcome"] == "unavailable" and unavailable is None:
             unavailable = model
         elif attempt["outcome"] == "completed" and model != unavailable:
