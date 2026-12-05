@@ -1,0 +1,10 @@
+{
+  "budget": 12,
+  "models": [
+    {"name": "local-plan", "provider": "fixture-a", "roles": ["plan"], "locales": ["en", "ja"], "tier": "careful", "credits": 1},
+    {"name": "local-draft", "provider": "fixture-a", "roles": ["draft"], "locales": ["en", "ja"], "tier": "standard", "credits": 2},
+    {"name": "local-draft-careful", "provider": "fixture-a", "roles": ["draft"], "locales": ["en", "ja"], "tier": "careful", "credits": 4},
+    {"name": "local-review", "provider": "fixture-b", "roles": ["review"], "locales": ["en", "ja"], "tier": "careful", "credits": 2},
+    {"name": "local-review-spare", "provider": "fixture-c", "roles": ["review"], "locales": ["en", "ja"], "tier": "careful", "credits": 3}
+  ]
+}

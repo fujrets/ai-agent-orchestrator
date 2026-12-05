@@ -1,0 +1,10 @@
+{
+  "title": "Field Notes 0.2",
+  "locale": "en",
+  "tier": "standard",
+  "facts": [
+    "Added a keyboard shortcut for opening the local search panel.",
+    "Fixed sorting when two notes share the same date.",
+    "Validated the changes with sample notebooks."
+  ]
+}

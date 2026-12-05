@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.coverage
+.venv/
+out/
+.env
+.env.*
+!.env.example
+.DS_Store
+.obsidian/
+*.pem
+*.key
